@@ -1,4 +1,5 @@
-The singleton design pattern is a creational design pattern that lets you ensure that class has only one instance, while providing a global access to this instance
+## The singleton design pattern is a creational design pattern that lets you ensure that class has only one instance, while providing a global access to this instance
+
 When to use the Singleton Pattern
 
 1. Global Variables: If you notice that you're using global to keep some data that accessible by many different parts of your system, a Singleton might be an appropriate way to encapsulate that.
@@ -8,7 +9,7 @@ When to use the Singleton Pattern
 5. Duplicate Instances: If you observe that your system is generating multiple instances of object, and each of those instances is identical and they do not maintain distinct state, you may want to consider the Singleton pattern. This could be the case if you're managing a resource that should have a single point of control, such as a print spooler or a device driver object.
 6. Excessive Parameters. If you're passing an instance of an object through several layers of your program just to make it available to deeply nested component, consider whether this might be a sign that the object could be a Singleton.
 
-## Caveats
+## Caveats of singleton pattern
 
 - Global State (leads to shared state and increase coupling)
 - Testing Difficulty (Preserved state between tests can cause unexpected results)
@@ -16,3 +17,27 @@ When to use the Singleton Pattern
 - Subclassing (Difficult to subclass due to static methods and semantics of inheritance)
 - Overuse and Misuse (Can lead to problems with tight coupling and difficulties in testing)
 - Memory Management (Singleton instance remains in memory until application is shut down)
+
+## The Prototype Pattern is a creational design pattern that allows cloning objects even complex ones, without coupling to their specific classes. All prototype classes have a common interface that makes it possible to copy objects even if their concrete classes are unknown. Prototype objects can produce full copies since objects of the same class can access each other's.
+
+Prototype pattern is typically used when creating a new object instance is more costly than copying an existing one, or when the system needs to be independent of how its products are created, composed and represented.
+
+the Prototype pattern could be appropriate:
+
+1.  Complex Object Creation: If you have a system where object creation is complex (due to complex initialization, large numbers of attributes, or other factors) and you find that many similar objects need to be created, the Prototype pattern could be useful. Instead of repeating the complex construction process for each new object, you could clone a prototype.
+
+2.  Similar Object Instances: If you need multiple objects that similar (but not identical) to an existing instance, you might consider the Prototype pattern. After cloning the object, you can modify the clone to achieve the necessary differences.
+
+3.  Hight Cost of Object Creation: If you have a situation where creating each object from scratch is expensive in terms of memory or CPU (for example, if creating an object involves a database query), using the Prototype pattern allows you to clone a pre-loaded object, which can be more efficient.
+
+4.  Dynamic Typing or Run-time Configuration: If the exact type or state of objects your system needs can only be determined at runtime, the Prototype pattern could be useful. Instead of hard-coding your system to create specific types of objects, it can work with any object that follows the prototype interface.
+
+5.  Preserving Historical States: If you are creating an application where you need to save the state of an object and be able to go back to it later (for example, for an undo feature in text editor or for a save/load game feature), the Prototype pattern can help. By saving each step as a prototype, you can clone the prototype to restore a previous state.
+
+6.  Large Object Graphs: If your application works with large object graphs (for example, complex data structures), and if a user's action might result in a small change to the graph, it can be more efficient to clone the entire graph and modify the clone rather than recreating the graph for each action.
+
+## Caveats of the Prototype pattern
+
+- shallow vs deep copying
+- resource-intensive operations
+- tight coupling
