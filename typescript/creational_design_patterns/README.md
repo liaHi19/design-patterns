@@ -41,3 +41,31 @@ the Prototype pattern could be appropriate:
 - shallow vs deep copying
 - resource-intensive operations
 - tight coupling
+
+## The Builder pattern is a creational design pattern that lets you construct complex objects step by step.
+
+Advantages of Using the Builder Pattern:
+
+1. Fluent Interface - In TypeScript, builders can be used to create a fluent interface. This makes the client code more readable and easy to write. It's specially useful when constructing complex objects step by step.
+
+2. Separation of Construction Logic and Business Logic - The Builder pattern separates the construction of an object from its representation. In the given example, the logic for building a Product (adding parts and assembling it) is encapsulated within ConcreteBuilder1 class. This keeps the client code (which might be in the Director class or elsewhere) focused on the business logic and not distracted by the intricacies of object construction.
+
+3. Different Representations - By using different ConcreteBuilder classes, you can create different representations of the product without changing the client code. This is because the client code interacts only with the abstract Builder interface and is thus decoupled from the specific classes of objects being created.
+
+4. Increased Object Integrity - The Builder pattern helps in constructing an object step-by-step, verifying each step before proceeding to the next one. This process can ensure the object constructed is always valid, which leads to higher data integrity.
+
+5. Immutability - Once the object has been constructed, it's often returned as an immutable object. Immutability has many advantages including, simplicity (since immutable objects can be easily shared or cached), safety (since they can't be changed once created) and it aids in writing cleaner code.
+
+6. Reduced Parameter Complexity - Builder pattern is a great way to mitigate the telescoping constructor issue where a constructor with too many parameters becomes hard to manage and understand. Using a Builder pattern you provide a clear and fluent interface to set the required parameters.
+
+7. Easier to extend - If you want to add a new feature to the product, you don't need to modify the Director or the client code, but you can extend the Builder class to add this feature. This makes the system easier to extend and maintain.
+
+## Caveats of the Builder pattern
+
+- increased complexity (involves additional abstraction layer and more classes)
+- additional code (can result in significant code addition)
+- runtime errors (lack of built-in compile-time checks)
+- mutability concerns (issues handling mutable objects)
+- refactoring difficulties (requires updating builder on class changes)
+- performance (more steps, more computational resources)
+- documentation (extra complexity mandates good documentation)
