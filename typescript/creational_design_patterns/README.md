@@ -69,3 +69,28 @@ Advantages of Using the Builder Pattern:
 - refactoring difficulties (requires updating builder on class changes)
 - performance (more steps, more computational resources)
 - documentation (extra complexity mandates good documentation)
+
+## The Factory pattern is a type of creational design pattern that provides an interface for creating objects in a superclass, but allows subclasses to alter the type of objects that will be created
+
+The factory method pattern is often used in situations where a class cannot anticipate the type of objects it needs to create.
+Here are some signs that might indicate that a Factory Method pattern could be appropriate:
+
+1. Uncertain Object Types: If your software is supposed to create different types of objects, and you don't know what these objects will be until runtime, you may need a Factory Method.
+
+2. Similar Classes: If you're dealing with large number of classes that share a common superclass and you often need to instantiate one of these classes, but you don't know ahead of time which one you'll need to instantiate, a Factory method can be useful
+
+3. Pluggability and Flexibility: If you are developing a library and want to provide a way for users to extend your library with their own classes, a Factory Method can provide a standardized way for users to plug in their own classes.
+
+4. Replacing Direct Object Construction: If you see code that's directly constructing instances of a class, this might be a code smell suggesting that a Factory Method could be used. Directly constructing objects can make code more brittle, harder to test, less flexible.
+
+5. Complexity Hiding: When object creation is complex or involves a lot of logic(for example, setting up and connecting several different objects), a Factory Method can hide this complexity and provide simpler interface for object creation.
+
+6. Conditional Object Creation: If your code involves conditional creation of objects based on certain parameters or environmental conditions, a Factory Method can encapsulate this conditional logic and make your code easier to read and maintain.
+
+## Caveats of Factory Pattern
+
+- Increased Complexity(Involves additional abstraction and more classes)
+- Refactoring Challenge(Difficult to introduce in large existing codebase)
+- Hidden Types (Actual object type can be obscured)
+- Increased Number of Classes (More classes can complicate code management)
+- Testing(Complexity in testing due to factory setup)
