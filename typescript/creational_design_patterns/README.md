@@ -94,3 +94,50 @@ Here are some signs that might indicate that a Factory Method pattern could be a
 - Hidden Types (Actual object type can be obscured)
 - Increased Number of Classes (More classes can complicate code management)
 - Testing(Complexity in testing due to factory setup)
+
+## Abstract Factory is a creational design pattern that provides an interface for creating families of related or dependent objects without specifying their concrete classes.
+
+The Abstract Factory Pattern is typically used when a system needs to be independent from way the objects it creates are generated or it needs to work with multiple types of objects.
+
+Here are some indicators that might suggest the Abstract Factory pattern could be appropriate:
+
+1. Interrelated Dependencies: If you have a family of related products and you need to ensure that a client always uses objects that belong together, you might consider the Abstract Factory pattern. The pattern allows you to enforce constraint automatically.
+
+2. Switching Product Families: If you need to provide a way to swap out entire "families" of objects, an Abstract Factory can make this easier. For example, you system could support multiple look-and-feel standards (like different widget styles), and you want to allow switching between them.
+
+3. Encapsulating Complex Creation Logic: If creating an object involves a complex process that has dependencies on other objects or on some configuration, encapsulating this process in an Abstract Factory can make your code easier to read and maintain.
+
+4. Isolating Concrete Classes: if you want to isolate the concrete classes used in your application from the code that constructs the objects, an Abstract Factory can help. The factory encapsulates the responsibility and the process of creating product objects, and it isolates clients from implementation details.
+
+5. Consistent Object Creation: If your code has dependencies on specific types of objects that need to be created together and you want to enforce consistency, Abstract Factory is a good choice.
+
+6. Supporting Multiple Architecture: If your software needs to run in different environments that require different implementations of a set of related objects, Abstract Factory allows you to encapsulate these differences and make your software more flexible and adaptable.
+
+## Comparing Factory And Abstract Factory
+
+The Factory Method and Abstract Factory design pattern are both creational design patterns that deal with the problem of creating objects without specifying the exact class of the object that will be created. However, they solve this problem in different ways and their use cases differ.
+
+## Factory Method Pattern:
+
+- Factory methods deals with the problem of creating objects without specifying the exact class of object that will be created.
+- It provides a simple decision making class that returns one of several possible subclasses of an abstract base class depending on the data that are provided.
+- It's about creating products which are related by a common theme.
+- It relies on inheritance as it is typically implemented in a subclass selecting which class to instantiate.
+- Use the Factory Method pattern when you don't know beforehand the exact types and dependencies of the classes your code should work with.
+
+## Abstract Factory Pattern:
+
+- Abstract Factory is a super-set of Factory method pattern. It's like factory of factories.
+- It provides an interface for creating families of related or dependent objects without specifying their concrete classes.
+- It returns the factory of classes. Thus, the Abstract Factory is the interface to create factory classes.
+- It encapsulates a group of individual factories with a common goal.
+- Abstract Factory relies on object composition, as object creation is implemented in methods exposed in the factory interface.
+- Use the Abstract Factory pattern when your code needs to work with various families of related products, but you don't want it to depend on the concrete classes of those products - they might be unknown beforehand or you simply want to allow for future extensibility.
+
+## Caveats of an Abstract Factory:
+
+- Increased Complexity (Involves additional abstraction and more classes)
+- Modifying Product Families (Changes to the factory interface affects all factory implementations)
+- Code Maintenance (Maintenance can become cumbersome as the number of products increases)
+- Dependency (Client code becomes dependent on the factory interface)
+- Difficulty of Unit Testing(Coupling of multiple products makes individual product testing harder)
